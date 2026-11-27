@@ -1,0 +1,27 @@
+name: GANESH RUN Godot Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        run: |
+          mkdir -p build
+          godot --headless --path GodotGame --export-debug "Android" build/GANESH-RUN.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GANESH-RUN-ANDROID-APK
+          path: build/GANESH-RUN.apk
