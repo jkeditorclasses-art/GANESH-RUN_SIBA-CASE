@@ -141,9 +141,9 @@ public class MainActivity extends Activity {
         footer.setPadding(0, dp(35), 0, 0);
         root.addView(footer);
 
-        play.setOnClickListener(v ->
-            Toast.makeText(this, "Game Coming Soon!", Toast.LENGTH_SHORT).show()
-        );
+        play.setOnClickListener(v -> {
+            setContentView(new GameView(this));
+        });
 
         levels.setOnClickListener(v ->
             Toast.makeText(this, "Levels Coming Soon!", Toast.LENGTH_SHORT).show()
